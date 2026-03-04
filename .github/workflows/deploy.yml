@@ -1,0 +1,36 @@
+name: Deploy Pipeline
+
+on:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Organizar Pacote de Distribuição
+        run: |
+          # Limpeza
+          rm -rf dist
+          # Criação
+          mkdir dist
+          # Coleta
+          cp *.html dist/
+          # Assets
+          cp -r assets dist/
+          # Logs
+          echo "Conteúdo da pasta dist:"
+          ls -R dist
+
+      - name: Auditoria de Qualidade
+        run: |
+          echo "Verificando se os arquivos essenciais existem..."
+          test -f dist/index.html && echo "index.html OK"
+          test -f dist/sobre.html && echo "sobre.html OK"
+          test -f dist/Contato.html && echo "Contato.html OK"
+          
+          # Se algum falhar, o script sai com erro
+          test -f dist/index.html && test -f dist/sobre.html && test -f dist/Contato.html
